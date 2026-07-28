@@ -1,0 +1,44 @@
+name: "🛠 작업"
+description: "리팩터링, 인프라, 문서, 테스트 등 기능 외 작업을 등록합니다."
+title: "[CHORE] "
+labels: ["type: chore"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제목은 작업 성격에 따라 `[CHORE]`, `[REFACTOR]`, `[TEST]`, `[DOCS]`로 시작합니다.
+  - type: textarea
+    id: task
+    attributes:
+      label: 🛠 어떤 작업인가요?
+      description: 무엇을 할지 설명해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: todos
+    attributes:
+      label: ✅ To Dos
+      description: 할 일을 체크박스 형태로 적어주세요.
+      value: |
+        - [ ]
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 📂 분류
+      options:
+        - 인프라
+        - 문서
+        - 테스트
+        - 리팩터링
+        - 기타
+    validations:
+      required: false
+  - type: textarea
+    id: references
+    attributes:
+      label: 🙋🏻 참고 자료
+      description: 참고 자료가 있다면 작성해 주세요.
