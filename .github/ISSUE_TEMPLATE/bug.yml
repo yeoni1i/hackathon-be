@@ -1,0 +1,65 @@
+name: "🐛 버그"
+description: "API, 도메인 정책 또는 데이터 처리 오류를 제보합니다."
+title: "[BUG] "
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        민감정보, 인증 토큰, 원시 건강 데이터는 첨부하지 마세요.
+        제목은 `[BUG] 문제 요약` 형식으로 작성합니다.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: 🧊 영향 도메인
+      options:
+        - scratch
+        - environment
+        - guardian
+        - model
+        - analysis
+        - community
+        - global/core
+        - 기타
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 🐛 어떤 문제인가요?
+      description: 어떤 문제가 발생하는지 설명해 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 🔁 재현 절차
+      description: 문제를 재현하는 단계를 순서대로 적어주세요.
+      placeholder: |
+        1. ...
+        2. ...
+        3. 오류 발생
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 💚 기대 동작
+      description: 원래 어떻게 동작해야 하는지 적어주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: todos
+    attributes:
+      label: ✅ To Dos
+      description: 해결을 위해 할 일을 체크박스로 적어주세요.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 🔎 환경과 근거
+      description: 브랜치, 커밋, 요청 경로, HTTP 상태, X-Request-Id와 비식별 로그를 남겨주세요.
