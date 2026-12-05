@@ -17,14 +17,15 @@ public class AnalysisReadinessService {
     public AnalysisReadinessResponse get(Long userId) {
         var now = timeProvider.now();
         long days = events.findAllByUserIdAndStartTsGreaterThanEqualAndStartTsLessThan(
-                        userId, now.minus(Duration.ofDays(30)), now.plusSeconds(1))
+                        userId, now.minus(Duration.ofDays(5)), now.plusSeconds(1))
                 .stream().map(e -> e.getStartTs().atZone(ZoneOffset.UTC).toLocalDate()).distinct().count();
-        String status = days == 0 ? "ONBOARDING" : days < 7 ? "COLLECTING" : days < 14 ? "OBSERVING" : "ANALYZED";
-        boolean ready = days >= 14;
+        String status = days == 0 ? "ONBOARDING" : days < 5 ? "COLLECTING" : "ANALYZED";
+        boolean ready = days >= 2;
         return new AnalysisReadinessResponse(
-                status, days, 14, ready, ready,
-                ready ? "상관 분석을 실행할 수 있습니다. 결과는 인과가 아닌 연관성입니다."
-                      : "최소 14일의 유효 착용 데이터가 필요합니다."
+                status, days, 2, ready, ready,
+                ready
+                        ? "최근 데이터를 바탕으로 긁음에 영향을 줄 수 있는 생활 습관을 분석합니다."
+                        : "더 정확한 분석을 원하시면 5일 이상 워치를 착용해 주세요."
         );
     }
 }
